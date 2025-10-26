@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Loja Online</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        header { background-color: #333; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .product { border: 1px solid #ddd; margin: 20px; padding: 20px; background-color: white; display: inline-block; width: calc(33% - 40px); vertical-align: top; box-sizing: border-box; }
+        .product img { width: 100%; height: 200px; object-fit: cover; }
+        .product h3 { margin: 10px 0; }
+        .product p { margin: 5px 0; }
+        .buy-btn { background-color: #4CAF50; color: white; border: none; padding: 10px; cursor: pointer; width: 100%; margin-top: 10px; }
+        .buy-btn:hover { background-color: #45a049; }
+        #checkout { display: none; background-color: white; padding: 20px; margin: 20px; border: 1px solid #ddd; }
+        .payment-options { margin-top: 20px; }
+        .payment-options button { margin: 5px; padding: 10px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        .payment-options button:hover { background-color: #0056b3; }
+        footer { text-align: center; padding: 20px; background-color: #333; color: white; }
+        @media (max-width: 768px) { .product { width: calc(50% - 40px); } }
+        @media (max-width: 480px) { .product { width: 100%; } }
+    </style>
+    <script>
+        function showCheckout(productName, price) {
+            document.getElementById('checkout').style.display = 'block';
+            document.getElementById('selected-product').innerText = `Produto: ${productName} - Preço: R$ ${price}`;
+            window.scrollTo(0, document.getElementById('checkout').offsetTop);
+        }
+        function payPix() { alert('Pagamento via Pix: Chave: seuemail@exemplo.com. Valor será debitado após confirmação.'); }
+        function payCredit() { alert('Pagamento via Cartão de Crédito: Integre com Mercado Pago ou Stripe para processar.'); }
+        function payDebit() { alert('Pagamento via Cartão de Débito: Integre com Mercado Pago ou Stripe para processar.'); }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Minha Loja Online</h1>
+        <p>Produtos de qualidade com preços acessíveis! Escolha seu item e finalize a compra.</p>
+    </header>
+
+    <div class="container">
+        <section id="products">
+            <h2>Nossos Produtos</h2>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop" alt="Smartphone">
+                <h3>Smartphone Básico</h3>
+                <p>Descrição: Smartphone com câmera de 12MP, bateria de 4000mAh. Ideal para uso diário.</p>
+                <p>Preço: R$ 250,00</p>
+                <button class="buy-btn" onclick="showCheckout('Smartphone Básico', '250,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="Camiseta">
+                <h3>Camiseta Casual</h3>
+                <p>Descrição: Camiseta de algodão 100%, tamanho M. Disponível em várias cores.</p>
+                <p>Preço: R$ 150,00</p>
+                <button class="buy-btn" onclick="showCheckout('Camiseta Casual', '150,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=200&fit=crop" alt="Fone de Ouvido">
+                <h3>Fone de Ouvido Bluetooth</h3>
+                <p>Descrição: Fone sem fio com cancelamento de ruído, bateria de 20h.</p>
+                <p>Preço: R$ 300,00</p>
+                <button class="buy-btn" onclick="showCheckout('Fone de Ouvido Bluetooth', '300,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=200&fit=crop" alt="Livro">
+                <h3>Livro de Ficção</h3>
+                <p>Descrição: Romance best-seller, edição capa dura, 400 páginas.</p>
+                <p>Preço: R$ 180,00</p>
+                <button class="buy-btn" onclick="showCheckout('Livro de Ficção', '180,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=200&fit=crop" alt="Relógio">
+                <h3>Relógio Digital</h3>
+                <p>Descrição: Relógio resistente à água, com cronômetro e alarme.</p>
+                <p>Preço: R$ 500,00</p>
+                <button class="buy-btn" onclick="showCheckout('Relógio Digital', '500,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop" alt="Caixa de Som">
+                <h3>Caixa de Som Portátil</h3>
+                <p>Descrição: Bluetooth, bateria de 10h, som estéreo. Perfeita para viagens.</p>
+                <p>Preço: R$ 400,00</p>
+                <button class="buy-btn" onclick="showCheckout('Caixa de Som Portátil', '400,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=200&fit=crop" alt="Mochila">
+                <h3>Mochila Escolar</h3>
+                <p>Descrição: Mochila resistente, com compartimentos, ideal para estudantes.</p>
+                <p>Preço: R$ 100,00</p>
+                <button class="buy-btn" onclick="showCheckout('Mochila Escolar', '100,00')">Comprar Agora</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop" alt="Tablet">
+                <h3>Tablet Básico</h3>
+                <p>Descrição: Tela de 10 polegadas, 64GB, Wi-Fi. Ótimo para entretenimento.</p>
+                <p>Preço: R$ 600,00</p>
+                <button class="buy-btn" onclick="showCheckout('Tablet Básico', '600,00')">Comprar Agora</button>
+            </div>
+        </section>
+
+        <section id="checkout">
+            <h2>Finalizar Compra</h2>
+            <p id="selected-product">Selecione um produto acima para ver os detalhes aqui.</p>
+            <div class="payment-options">
+                <button onclick="payPix()">Pagar com Pix</button>
+                <button onclick="payCredit()">Pagar com Cartão de Crédito</button>
+                <button onclick="payDebit()">Pagar com Cartão de Débito</button>
+            </div>
+            <p><strong>Nota:</strong> Pagamentos são simulados. Para vendas reais, integre com Mercado Pago (suporta Pix, crédito e débito no Brasil). Taxas e confirmações serão processadas pelo gateway.</p>
+        </section>
+    </div>
+
+    <footer>
+        <h3>Sobre Nós</h3>
+        <p>Somos uma loja online dedicada a oferecer produtos de alta qualidade a preços acessíveis. Atendemos em todo o Brasil com entrega rápida.</p>
+        <h3>Contato</h3>
+        <p>Email: contato@minhaloja.com | Telefone: (11) 99999-9999</p>
+        <p>&copy; 2023 Minha Loja Online. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
